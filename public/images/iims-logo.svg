@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64">
+  <g fill="none" fill-rule="evenodd">
+    <rect width="64" height="64" rx="12" fill="#164761"/>
+    <path d="M32 10v44M10 32h44" stroke="#87C440" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="7" fill="#F58220"/>
+  </g>
+  <g fill="#164761" font-family="Arial, sans-serif">
+    <text x="76" y="28" font-size="24" font-weight="700">IIMS</text>
+    <text x="76" y="47" font-size="10" font-weight="700" letter-spacing="1">METABOLIC SCIENCES</text>
+  </g>
+</svg>

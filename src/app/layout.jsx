@@ -1,12 +1,17 @@
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Raleway, Roboto } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import FloatingCTA from '@/components/FloatingCTA';
 
-const plusJakarta = Plus_Jakarta_Sans({
+const roboto = Roboto({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-plus-jakarta',
+  variable: '--font-roboto',
+});
+
+const raleway = Raleway({
+  subsets: ['latin'],
+  variable: '--font-raleway',
 });
 
 export const metadata = {
@@ -20,11 +25,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={plusJakarta.variable}>
+    <html lang="en" className={`${roboto.variable} ${raleway.variable}`}>
       <body className="min-h-screen flex flex-col bg-surface text-body font-sans antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <FloatingCTA />
       </body>
     </html>
   );

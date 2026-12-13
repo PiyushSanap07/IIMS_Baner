@@ -42,6 +42,12 @@ export default function Footer() {
               <Link href="/facilities" className="text-white/85 hover:text-accent transition-colors">
                 Facilities
               </Link>
+              <Link href="/units" className="text-white/85 hover:text-accent transition-colors">
+                Units
+              </Link>
+              <Link href="/gallery" className="text-white/85 hover:text-accent transition-colors">
+                Gallery
+              </Link>
               <Link href="/team" className="text-white/85 hover:text-accent transition-colors">
                 Team
               </Link>

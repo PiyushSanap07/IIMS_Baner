@@ -81,11 +81,13 @@ export default function AnimatedStatsStrip({ stats }) {
                 ref={(element) => {
                   valueRefs.current[index] = element;
                 }}
-                className="text-3xl sm:text-4xl font-extrabold text-secondary"
+                className="text-3xl sm:text-4xl font-extrabold text-white"
               >
                 {match ? `0${match[2]}` : stat.value}
               </p>
-              <p className="mt-1 text-xs uppercase tracking-[0.14em] text-white/85">{stat.label}</p>
+              <p className="mt-1 text-xs sm:text-sm uppercase tracking-[0.14em] font-extrabold text-white">
+                {stat.label}
+              </p>
             </div>
           );
         })}

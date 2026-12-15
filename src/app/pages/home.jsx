@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin, Clock, Phone, Image as ImageIcon } from 'lucide-react';
 import HeroSlider from '@/components/HeroSlider';
 import SectionLabel from '@/components/SectionLabel';
 import FacilityCard from '@/components/FacilityCard';
@@ -7,7 +7,14 @@ import ReviewSlider from '@/components/ReviewSlider';
 import AnimatedStatsStrip from '@/components/AnimatedStatsStrip';
 import { facilities, iimsData } from '@/data/iimsData';
 
+const VISIT_PHOTO = '/images/visit.webp';
+const HOSPITAL_ADDRESS =
+  'Survey no, IIMS Building, 33, Pancard Club Rd, Baner Gaon, Baner, Pune, Maharashtra 411069';
+
 export default function HomePage() {
+  const consultationHours =
+    iimsData.hours || 'Mon – Sat: As per appointments & 24/7 Emergency Care';
+
   return (
     <>
       {/* Hero Slider */}
@@ -138,8 +145,97 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Review Slider Above Footer */}
+      {/* Review Slider */}
       <ReviewSlider />
+
+      {/* Visit The Hospital Section (After Feedback Slider) */}
+      <section className="bg-surface py-14 sm:py-20 border-t border-line">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column: Single Photo Slot */}
+          <div className="lg:col-span-5">
+            <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-surface-alt shadow-2xs flex items-center justify-center">
+              {VISIT_PHOTO ? (
+                <img
+                  src={VISIT_PHOTO}
+                  alt={`${iimsData.name} hospital campus`}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center gap-2.5 px-6 text-center text-body/75">
+                  <div className="h-11 w-11 rounded-full bg-surface border border-line flex items-center justify-center text-primary">
+                    <ImageIcon className="h-5 w-5" />
+                  </div>
+                  <span className="text-xs font-semibold">
+                    Hospital Photo (Add Later)
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right Column: Connect With Us & Visit Details */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="space-y-2">
+              <div className="flex items-center gap-3">
+                <span className="h-[1.5px] w-7 bg-accent" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary/80">
+                  CONNECT WITH US
+                </span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-[1.15]">
+                Visit{' '}
+                <span className="italic font-semibold text-accent">
+                  The Hospital
+                </span>
+              </h2>
+            </div>
+
+            <div className="divide-y divide-line border-t border-line">
+              {/* Address Row */}
+              <div className="py-5 flex items-start gap-4">
+                <MapPin className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-body/75">
+                    HOSPITAL ADDRESS
+                  </p>
+                  <p className="text-sm sm:text-base font-medium text-ink leading-relaxed">
+                    {HOSPITAL_ADDRESS}
+                  </p>
+                </div>
+              </div>
+
+              {/* Consultation Hours Row */}
+              <div className="py-5 flex items-start gap-4">
+                <Clock className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-body/75">
+                    CONSULTATION HOURS
+                  </p>
+                  <p className="text-sm sm:text-base font-medium text-ink">
+                    {consultationHours}
+                  </p>
+                </div>
+              </div>
+
+              {/* Direct Phone Row */}
+              <div className="py-5 flex items-start gap-4">
+                <Phone className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-body/75">
+                    DIRECT CONSULTATION PHONE
+                  </p>
+                  <a
+                    href={`tel:${iimsData.phone.replace(/[^0-9+]/g, '')}`}
+                    className="text-sm sm:text-base font-bold text-primary hover:text-accent transition-colors inline-block"
+                  >
+                    {iimsData.phone}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

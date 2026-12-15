@@ -9,6 +9,11 @@ export const iimsData = {
   phone: '+91 00000 00000',
   email: 'info@iimshealthcare.example',
   address: 'Nashik, Maharashtra, India',
+  social: {
+    facebook: 'https://www.facebook.com/profile.php?id=61568548634982',
+    instagram: 'https://www.instagram.com/iims_baner/',
+    youtube: 'https://www.youtube.com/@IIMS-Baner',
+  },
   hours: '24/7 Emergency & Clinical Services',
   stats: [
     { value: '200+', label: 'Hospital Beds' },
